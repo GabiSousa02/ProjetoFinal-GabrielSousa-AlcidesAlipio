@@ -8,6 +8,13 @@ export default defineConfig({
   resolve: {
     alias: {
       "@assets": fileURLToPath(new URL("./src/assets", import.meta.url)),
+      "@components": fileURLToPath(new URL("./src/components", import.meta.url)),
+      "@pages": fileURLToPath(new URL("./src/pages", import.meta.url)),
+      "@layout": fileURLToPath(new URL("./src/layout", import.meta.url)),
     },
   },
+  server: {
+    host: true,
+    port: 5173
+  }
 })

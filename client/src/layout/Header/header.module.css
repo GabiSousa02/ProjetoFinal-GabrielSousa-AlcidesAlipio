@@ -1,0 +1,50 @@
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 4%;
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #0f1b3d;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo svg {
+    color: #0866c6;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav a {
+    color: #334155;
+    text-decoration: none;
+}
+
+.nav a:hover {
+    color: #0866c6;
+}
+
+.nav button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #0866c6;
+    color: white;
+    cursor: pointer;
+}
+
+.nav button:active {
+    transform: scale(0.96);
+}
