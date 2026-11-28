@@ -1,10 +1,10 @@
 # Coleção de Filmes
 
-Uma aplicação de coleção de filmes desenvolvida com React e Express, que permite aos utilizadores explorar, pesquisar, filtrar, adicionar e eliminar filmes.
+Uma aplicação de coleção de filmes desenvolvida com React e Express, que permite aos utilizadores explorar, pesquisar, filtrar, adicionar, editar e eliminar filmes.
 
 Desenvolvido por Gabriel Sousa e Alcides Alipio. Alcides Alipio foi o responsável pela adição de filmes (Feature A), enquanto o Gabriel Sousa implementou a exploração e eliminação de filmes (Feature B).
 
-A Feature C foi desenvolvida em conjunto, com Alcides Alipio foi o responsável pela implementação do lado do cliente e Gabriel Sousa foi o responsável pela implementação do lado do servidor.
+A Feature C foi desenvolvida em conjunto, com Alcides Alipio responsável pela implementação do lado do cliente e Gabriel Sousa responsável pela implementação do lado do servidor.
 
 ## Executar o projeto
 
@@ -57,71 +57,88 @@ Nota: O servidor de pré-visualização do Vite destina-se a visualizar localmen
 
 ### Headers
 
-| Header       | Valor            | Descrição                            |
-| ------------ | ---------------- | ------------------------------------ |
-| Content-Type | application-json | Formato dos dados enviados no pedido |
+| Header       | Valor             | Descrição |
+| ------------ | ----------------- | --------- |
+| Content-Type | application/json  | Formato dos dados enviados no pedido |
 
 ### Endpoints
 
 | Método   | Endpoint          | Descrição               |
 | -------- | ----------------- | ----------------------- |
-| `GET`    | `/api/movies`     | Devolve todos os filmes |
-| `POST`   | `/api/movies`     | Cria um filme           |
-| `Delete` | `/api/movies/:id` | Apaga um filme          |
+| `GET`    | `/api/filmes`     | Devolve todos os filmes |
+| `POST`   | `/api/filmes`     | Cria um filme           |
+| `PUT`    | `/api/filmes/:id` | Atualiza um filme       |
+| `DELETE` | `/api/filmes/:id` | Apaga um filme           |
 
-#### `Get /api/movies`
+#### `GET /api/filmes`
 ---
 
-Obtém os filmes da coleção, permitindo filtragem e paginação opcionais.
-
-**Query Parameters**
-
-| Parâmetro  | Tipo     | Obrigatório | Descrição                       |
-| ---------- | -------- | :---------: | ------------------------------- |
-| `title`    | `string` | Não         | Filtra pelo titulo do filme     |
-| `year`     | `number` | Não         | Filtra pelo ano de lançamento   |
-| `director` | `string` | Não         | Filtra pelo realizador          |
-| `genre`    | `string` | Não         | Filtra pelo género              |
-| `rating`   | `number` | Não         | Filtra pela classificação       |
-| `page`     | `number` | Não         | Número de pagina (default: `1`) |
-| `count`    | `number` | Não         | Movies per page (default: 10)   |
+Obtém todos os filmes da coleção.
 
 **Respostas:**
 
-- `200 OK` — Devolve uma lista de filmes que corresponde aos filtros e aos parâmetros de paginação fornecidos.
-- `400 Bad Request` — Parâmetros de consulta inválidos.
+- `200 OK` — Devolve a lista de filmes.
 - `500 Internal Server Error` — Erro inesperado no servidor.
 
-#### `Post /api/movies` 
+#### `POST /api/filmes`
 ---
 
 Cria um novo filme na coleção.
 
 **Request Body:**
 
-| Campo	     | Tipo     | Obrigatório | Descrição              |
-| ---------- | -------- | :---------: | ---------------------- |
-| `name`     | `string` | Sim         | Titulo do filme        |
-| `year`     | `number` | Sim         | Ano de lançamento      |
-| `director` | `string` | Sim         | Realizador do filme    |
-| `genre`    | `string` | Sim         | Género do filme        |
+| Campo      | Tipo     | Obrigatório | Descrição |
+| ---------- | -------- | :---------: | --------- |
+| `title`    | `string` | Sim         | Título do filme |
+| `year`     | `number` | Sim         | Ano de lançamento |
+| `director` | `string` | Sim         | Realizador do filme |
+| `genre`    | `string` | Sim         | Género do filme |
 | `rating`   | `number` | Sim         | Classificação do filme |
 
 **Respostas:**
 
 - `201 Created` — Devolve o filme acabado de criar, incluindo o `id` gerado.
 - `400 Bad Request` — Existem campos obrigatórios em falta ou os dados fornecidos são inválidos.
+- `409 Conflict` — Já existe um filme com o mesmo título.
 - `500 Internal Server Error` — Erro inesperado no servidor.
 
-#### `Delete /api/movies/:id`
+#### `PUT /api/filmes/:id`
+---
+
+Atualiza as informações de um filme existente através do seu identificador único.
+
+**Path Parameters**
+
+| Parâmetro | Tipo     | Obrigatório | Descrição |
+| --------- | -------- | :---------: | --------- |
+| `id`      | `number` | Sim         | Identificador do filme |
+
+**Request Body:**
+
+| Campo      | Tipo     | Obrigatório | Descrição |
+| ---------- | -------- | :---------: | --------- |
+| `title`    | `string` | Sim         | Título do filme |
+| `year`     | `number` | Sim         | Ano de lançamento |
+| `director` | `string` | Sim         | Realizador do filme |
+| `genre`    | `string` | Sim         | Género do filme |
+| `rating`   | `number` | Sim         | Classificação do filme |
+
+**Respostas:**
+
+- `200 OK` — Filme atualizado com sucesso.
+- `400 Bad Request` — Os dados fornecidos são inválidos.
+- `404 Not Found` — O filme não existe.
+- `500 Internal Server Error` — Erro inesperado no servidor.
+
+#### `DELETE /api/filmes/:id`
 ---
 
 Elimina um filme da coleção através do seu identificador único.
 
 **Path Parameters**
 
-| Parâmetro | Tipo     | Obrigatório | Descrição              |
-| --------- | -------- | :---------: | ---------------------- |
+| Parâmetro | Tipo     | Obrigatório | Descrição |
+| --------- | -------- | :---------: | --------- |
 | `id`      | `number` | Sim         | Identificador do filme |
 
 **Respostas:**
@@ -132,7 +149,7 @@ Elimina um filme da coleção através do seu identificador único.
 
 ### Error Respostas
 
-Todos os endpoints da API seguem uma estrutura padronizada para as respostas de erro.
+Os endpoints da API podem devolver respostas de erro quando ocorre algum problema durante o pedido.
 
 ### Response Structure
 
@@ -145,19 +162,19 @@ Todos os endpoints da API seguem uma estrutura padronizada para as respostas de 
 }
 ```
 
-| Campo	     | Tipo     | Descrição                               |
-| ---------- | -------- | --------------------------------------- |
-| `status`   | `number` | Código de estado HTTP associado ao erro |
-| `error`    | `string` | Identificador único do erro             |
-| `message`  | `string` | Explicação do erro em linguagem simples |
-| `data`     | `array`  | Informação adicional associada ao erro  |
+| Campo     | Tipo     | Descrição |
+| --------- | -------- | --------- |
+| `status`  | `number` | Código de estado HTTP associado ao erro |
+| `error`   | `string` | Identificador único do erro |
+| `message` | `string` | Explicação do erro em linguagem simples |
+| `data`    | `array`  | Informação adicional associada ao erro |
 
 ### Códigos de erro
 
-| HTTP Status | Código de Erro          | Descrição                                             | Data                                          |
-| ----------- | ----------------------- | ----------------------------------------------------- | --------------------------------------------- |
-| `400`       | `missing_fields`        | Um ou mais campos obrigatórios estão em falta         | Lista com os nomes dos campos em falta        |
-| `400`       | `invalid_fields`        | Um ou mais campos fornecidos contêm valores inválidos | Lista com os nomes dos campos inválidos       |
-| `404`       | `movie_not_found`       | O filme pedido não existe                             | Não aplicável                                 |
-| `409`       | `duplicate_movie`       | Já existe um filme com o mesmo identificador          | Pode incluir detalhes sobre o filme existente |
-| `500`       | `internal_server_error` | Ocorreu um erro inesperado no servidor                | Não aplicável                                 |
+| HTTP Status | Código de Erro          | Descrição |
+| ----------- | ----------------------- | --------- |
+| `400`       | `missing_fields`        | Um ou mais campos obrigatórios estão em falta |
+| `400`       | `invalid_fields`        | Um ou mais campos fornecidos contêm valores inválidos |
+| `404`       | `movie_not_found`       | O filme pedido não existe |
+| `409`       | `duplicate_movie`       | Já existe um filme com o mesmo título |
+| `500`       | `internal_server_error` | Ocorreu um erro inesperado no servidor |

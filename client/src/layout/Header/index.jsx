@@ -15,9 +15,7 @@ export default function Header() {
                     Inicio
                 </a>
 
-                <a href='/addMovie'>
-                    Adicionar novo filme
-                </a>
+                <a href="#formulario">Adicionar novo filme</a>
             </nav>
         </header>
     )
